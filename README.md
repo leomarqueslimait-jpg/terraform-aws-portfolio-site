@@ -46,7 +46,8 @@ terraform-aws-portfolio-site/
 │   ├── api_gateway/    # Contact form API
 │   ├── lambda/         # Form handler function
 │   ├── iam/            # Lambda execution role
-│   └── dynamodb/       # Contact form storage
+│   ├── dynamodb/       # Contact form storage
+│   └── ses/            # Domain email via SES + Gmail (optional)
 └── .github/
     └── workflows/
         └── deploy.yml  # CI/CD pipeline
@@ -118,6 +119,72 @@ Creates the Lambda execution role with permissions to write to DynamoDB and publ
 ### `modules/dynamodb`
 
 Creates the contacts table with TTL enabled on `expires_at` so old submissions are automatically purged.
+
+### `modules/ses` _(optional)_
+
+This module is optional. It is only needed if the client wants a professional email address at their domain (e.g. `contact@theirdomain.com`) without paying for an external provider like Google Workspace. If the client already has a domain email through an external provider, skip this module and remove it from `infra/main.tf`.
+
+When included, it provisions the following:
+
+- **SES domain identity** — verifies domain ownership with AWS
+- **DKIM records** — three Route53 CNAME records that allow receiving mail servers to verify email authenticity
+- **SPF record** — Route53 TXT record at the apex domain authorizing SES to send on behalf of the domain
+- **MAIL FROM subdomain** — sets `mail.<domain>` as the envelope sender so outbound email doesn't show `amazonses.com` in headers
+- **DMARC record** — policy record for handling emails that fail SPF/DKIM checks
+- **IAM SMTP user** — an IAM user with `ses:SendRawEmail` permission whose access key is converted into SES SMTP credentials for use with Gmail
+
+#### Requesting SES production access
+
+SES starts in sandbox mode, which restricts sending to verified addresses only. Before using SES to send real email, submit a production access request in the AWS console under **SES → Account dashboard → Request production access**. AWS typically responds within 24 hours.
+
+#### Wiring Gmail as the email client
+
+Once production access is granted, Gmail can be configured to send from the domain address using SES as the SMTP relay — no external email provider required.
+
+**1. Retrieve SMTP credentials**
+
+```bash
+terraform output -raw smtp_username   # SMTP username
+terraform output -raw smtp_secret     # raw IAM secret key
+```
+
+**2. Derive the SMTP password**
+
+SES SMTP passwords are derived from the IAM secret key using HMAC-SHA256. Run this one-liner in the `infra/` directory:
+
+```bash
+python3 -c "
+import hmac, hashlib, base64
+secret = '$(terraform output -raw smtp_secret)'
+key = ('AWS4' + secret).encode('utf-8')
+h = hmac.new(key, b'SendRawEmail', digestmod=hashlib.sha256)
+print(base64.b64encode(h.digest()).decode('utf-8'))
+"
+```
+
+Save the output — this is the SMTP password.
+
+**3. Add the domain address in Gmail**
+
+Go to **Settings → See all settings → Accounts and Import → Send mail as → Add another email address**
+
+- Name: client's name
+- Email: `contact@theirdomain.com` (or any address at the domain)
+- Treat as alias: unchecked
+
+**4. Configure the SMTP server**
+
+| Field | Value |
+|---|---|
+| SMTP server | `email-smtp.<region>.amazonaws.com` |
+| Port | `587` |
+| TLS | Yes (STARTTLS) |
+| Username | value from step 1 |
+| Password | value from step 2 |
+
+Gmail will send a verification email to confirm the address, after which the domain address is available as a sender when composing.
+
+> **Note:** SES handles outbound email only. Inbound email (replies sent to the domain address) requires a separate mail receiving configuration and is not provisioned by this module.
 
 ---
 
