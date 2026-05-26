@@ -41,8 +41,7 @@ data "aws_iam_policy_document" "pipeline_trust_policy" {
 
 #----ROLE 1: Terraform---------------------------------------------
 # Broad permissions scoped to managing this project's infrastructure only
-# S3 and CloudFront are scoped by naming convention here and tightened
-# to specific ARNs by infra/ after the first apply
+
 
 data "aws_caller_identity" "current" {}
 

@@ -1,5 +1,5 @@
 # Tightens Role 1 CloudFront permission to specific distribution ARN
-data "aws_iam_policy_document" "terraform_cloudfront_scoped" {
+/*data "aws_iam_policy_document" "terraform_cloudfront_scoped" {
   statement {
     effect    = "Allow"
     actions   = ["cloudfront:CreateInvalidation"]
@@ -29,3 +29,4 @@ resource "aws_iam_role_policy" "deploy_cloudfront_scoped" {
   policy = data.aws_iam_policy_document.deploy_cloudfront_scoped.json
 
 }
+*/

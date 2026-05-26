@@ -14,8 +14,8 @@ Moving them to bootstrap as flat resources (not a module) solves this cleanly:
 
 - **Not a module** — modules make sense when code is reused across multiple callers. OIDC and the two GitHub Actions roles are only ever created once, in one place. A module would add indirection with no benefit.
 - **Flat resources in bootstrap** — the OIDC provider and both IAM roles live directly in `bootstrap/main.tf`, created once locally before the pipeline ever runs.
-- **Reusability without hardcoding** — instead of passing `static_website_bucket_arn` and `cloudfront_distribution_arn` as inputs (which don't exist at bootstrap time), the bucket name is derived from a local and CloudFront permissions start broad then are tightened to the specific distribution ARN by `infra/` on first apply.
-- **Automatic cache invalidation** — every push to main triggers the deploy role to run `cloudfront create-invalidation`, purging only updated objects so users always get the latest version and never stale cached content. This is why the deploy role needs `cloudfront:CreateInvalidation` — scoped first to all distributions in the account, then tightened to the specific distribution after infra creates it.
+- **Reusability without hardcoding** — instead of passing `static_website_bucket_arn` and `cloudfront_distribution_arn` as inputs (which don't exist at bootstrap time), the bucket name is derived from a local and CloudFront permissions are scoped broadly to all distributions in the account.
+- **Automatic cache invalidation** — every push to main triggers the deploy role to run `cloudfront create-invalidation`, purging only updated objects so users always get the latest version and never stale cached content. This is why the deploy role needs `cloudfront:CreateInvalidation` — scoped to all distributions in the account, which is an accepted tradeoff since the action is non-destructive.
 
 ---
 
@@ -85,14 +85,7 @@ No long-lived AWS credentials are stored in GitHub secrets.
 
 ### IAM permission scoping
 
-Bootstrap scopes S3 permissions to the site bucket name and tightens CloudFront permissions to the specific distribution ARN on the first `infra/` apply:
-
-```
-bootstrap apply  →  CloudFront: all distributions in account (wildcard)
-infra apply      →  CloudFront: specific distribution ARN only
-```
-
-This is an accepted tradeoff — `cloudfront:CreateInvalidation` is non-destructive, and the broad window is minutes between bootstrap and first infra apply.
+Bootstrap scopes S3 permissions to the site bucket name. CloudFront permissions remain broad — scoped to all distributions in the account — because `cloudfront:CreateInvalidation` is non-destructive and the CloudFront ARN isn't known until after infra runs.
 
 ---
 
@@ -238,7 +231,7 @@ The rule going forward:
 
 The initial design had OIDC and the IAM roles inside `modules/oidc/` called from `infra/`. That created a deadlock — the pipeline needs the roles to exist to run `infra/`, but the roles only exist after `infra/` runs. No way out of that loop.
 
-Moving them to `bootstrap/` as flat resources solved it. I also had to think carefully about the CloudFront permissions — at bootstrap time the distribution doesn't exist yet, so I couldn't scope the IAM policy to a specific ARN. I started broad (all distributions in the account) and tightened it to the specific distribution ARN on the first `infra/` apply. Accepted tradeoff — `cloudfront:CreateInvalidation` is non-destructive and the broad window is only the few minutes between bootstrap and first infra apply.
+Moving them to `bootstrap/` as flat resources solved it. I also had to think carefully about the CloudFront permissions — at bootstrap time the distribution doesn't exist yet, so I couldn't scope the IAM policy to a specific ARN. The permissions stay broad (all distributions in the account). Accepted tradeoff — `cloudfront:CreateInvalidation` is non-destructive.
 
 ---
 
