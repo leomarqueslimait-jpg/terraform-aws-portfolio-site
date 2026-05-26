@@ -20,3 +20,8 @@ variable "project_name" {
   description = "Name of the project - it has to be the same as in bootstrap"
   type        = string
 }
+
+variable "domain_name" {
+  description = "Custom domain name - added as CloudFront alias"
+  type        = string
+}

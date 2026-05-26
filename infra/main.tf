@@ -20,7 +20,7 @@ module "cloudfront" {
   bucket_arn             = module.s3.bucket_arn
   bucket_id              = module.s3.bucket_id
   acm_certificate_arn    = module.route53.acm_certificate_arn
-  domain_name            = "leonardomarqueslima.com"
+  domain_name            = var.domain_name
   tags                   = local.tags
 
 }
@@ -55,7 +55,7 @@ module "api_gateway" {
 
 module "route53" {
   source                                 = "../modules/route53"
-  domain_name                            = "leonardomarqueslima.com"
+  domain_name                            = var.domain_name
   cloudfront_distribution_domain         = module.cloudfront.distribution_domain
   cloudfront_distribution_hosted_zone_id = module.cloudfront.cloudfront_distribution_hosted_zone_id
   tags                                   = local.tags
