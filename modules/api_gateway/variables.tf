@@ -9,6 +9,11 @@ variable "lambda_function_name" {
   type        = string
 }
 
+variable "project_name" {
+  description = "Project name - used to name the REST API and stage"
+  type        = string
+}
+
 variable "tags" {
   description = "Tags from locals in infra/main.tf"
   type        = map(string)

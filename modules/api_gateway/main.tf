@@ -1,7 +1,7 @@
 #The container
 resource "aws_api_gateway_rest_api" "contacts" {
-  name        = "portfolio-contact-api"
-  description = "Contact form API for portfolio site"
+  name        = "${var.project_name}-contact-api"
+  description = "${var.project_name} contact form API"
 
   tags = merge(var.tags, { Name = "contact-api" })
 }
@@ -131,5 +131,5 @@ resource "aws_api_gateway_stage" "prod" {
   rest_api_id   = aws_api_gateway_rest_api.contacts.id
   stage_name    = "prod"
 
-  tags = merge(var.tags, { Name = "contact-api-prod-stage" })
+  tags = merge(var.tags, { Name = "${var.project_name}-contact-api-prod-stage" })
 }
