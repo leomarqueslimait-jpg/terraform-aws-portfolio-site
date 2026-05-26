@@ -34,16 +34,16 @@ module "dynamodb" {
 module "iam" {
   source       = "../modules/iam"
   dynamodb_arn = module.dynamodb.table_arn
+  project_name = var.project_name
   tags         = local.tags
-
 }
 
 module "lambda" {
   source              = "../modules/lambda"
   lambda_role_arn     = module.iam.lambda_role_arn
   dynamodb_table_name = module.dynamodb.table_name
+  project_name        = var.project_name
   tags                = local.tags
-
 }
 
 module "api_gateway" {

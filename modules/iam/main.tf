@@ -1,7 +1,7 @@
 resource "aws_iam_role" "lambda_role" {
-  name               = "leonardomarqueslima-portfolio-site-lambda-role"
+  name               = "${var.project_name}-lambda-role"
   assume_role_policy = data.aws_iam_policy_document.lambda_assume_role.json
-  tags               = merge(var.tags, { Name = "portfolio-lambda-role" })
+  tags               = merge(var.tags, { Name = "${var.project_name}-lambda-role" })
 
 }
 

@@ -12,3 +12,8 @@ variable "tags" {
   description = "Tags from locals in infra/main.tf"
   type        = map(string)
 }
+
+variable "project_name" {
+  description = "Project name - used to name the REST API and stage"
+  type        = string
+}

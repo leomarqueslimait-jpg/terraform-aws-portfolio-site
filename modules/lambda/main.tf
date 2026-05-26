@@ -5,7 +5,7 @@ data "archive_file" "lambda_zip" {
 }
 
 resource "aws_lambda_function" "contact" {
-  function_name = "leonardomarqueslima-portfolio-site-lambda"
+  function_name = "${var.project_name}-lambda"
   role          = var.lambda_role_arn
   runtime       = "python3.12"
   handler       = "handler.lambda_handler"
@@ -19,6 +19,6 @@ resource "aws_lambda_function" "contact" {
       DYNAMODB_TABLE = var.dynamodb_table_name
     }
   }
-  tags = merge(var.tags, { Name = "portfolio-contact-function" })
+  tags = merge(var.tags, { Name = "${var.project_name}-contact-function" })
 }
 
