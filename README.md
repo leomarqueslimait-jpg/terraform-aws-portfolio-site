@@ -250,3 +250,31 @@ Moving them to `bootstrap/` as flat resources solved it. I also had to think car
 | `DEPLOY_ROLE_ARN` | IAM role for deploy job — from `bootstrap` output |
 | `BUCKET_NAME` | S3 static site bucket name — from `infra` output |
 | `CLOUDFRONT_DISTRIBUTION_ID` | CloudFront distribution ID — from `infra` output |
+
+### API Gateway CORS and Lambda permissions
+
+Getting the contact form to actually work end-to-end took longer than expected, and the errors were misleading the whole way through.
+
+The first symptom was `CORS Missing Allow Origin` in the browser. My Lambda was already returning the right headers, so I assumed the issue was in the OPTIONS integration response. I added `aws_api_gateway_method_response` for OPTIONS with the correct `response_parameters`, added `aws_api_gateway_integration_response` with the actual header values, and added `create_before_destroy = true` on the deployment to avoid the stage detachment error AWS throws when you try to delete a deployment that still has an active stage pointing at it.
+
+None of that fixed it. The browser was still blocking the request.
+
+What actually broke it was two things in the `aws_lambda_permission` resource:
+
+```hcl
+# Wrong — used .arn instead of .execution_arn, and wrong path
+source_arn = "${aws_api_gateway_rest_api.contacts.arn}/prod/POST/contact"
+
+# Right
+source_arn = "${aws_api_gateway_rest_api.contacts.execution_arn}/*/POST/contacts"
+```
+
+`.arn` and `.execution_arn` are different attributes on the same resource. The permission needs `execution_arn` — that's the ARN AWS checks when API Gateway tries to invoke Lambda. Using `.arn` creates a permission that never matches, so API Gateway silently returns a 500 before Lambda even starts. No CloudWatch log group gets created because Lambda was never invoked.
+
+The path was also wrong — `/contact` instead of `/contacts`. Small typo, same result.
+
+Because Lambda never ran, CORS headers were never added to any response. The browser saw a 500 with no `Access-Control-Allow-Origin` header and reported it as a CORS error. The real error was a permissions error one layer deeper.
+
+The rule going forward: if the CloudWatch log group for a Lambda doesn't exist after a few test invocations, Lambda has never been called — which means the problem is in API Gateway's permission to invoke it, not in the Lambda code itself.
+
+I also added a `triggers` block with `sha1(jsonencode([...]))` on the deployment resource. API Gateway deployments are snapshots — if you change an integration or method response without forcing a new deployment, the stage keeps running the old config. The triggers block hashes all the relevant resources and creates a new deployment whenever anything inside them changes. Running `terraform apply` twice with no changes produces the same hash both times, so no unnecessary redeployment happens.
