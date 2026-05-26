@@ -25,3 +25,8 @@ variable "domain_name" {
   description = "Custom domain name - added as CloudFront alias"
   type        = string
 }
+
+variable "owner" {
+  description = "Owner of the project - used in resource tags"
+  type        = string
+}

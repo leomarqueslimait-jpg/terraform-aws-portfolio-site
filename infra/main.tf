@@ -1,8 +1,8 @@
 locals {
   tags = {
-    Project     = "leonardomarqueslima-portfolio-site"
+    Project     = var.project_name
     environment = "prod"
-    Owner       = "LeonardoMarques"
+    Owner       = var.owner
     ManagedBy   = "Terraform"
   }
 }
@@ -50,6 +50,7 @@ module "api_gateway" {
   source               = "../modules/api_gateway"
   lambda_function_name = module.lambda.function_name
   lambda_invoke_arn    = module.lambda.invoke_arn
+  project_name         = var.project_name
   tags                 = local.tags
 }
 
