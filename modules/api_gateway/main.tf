@@ -52,6 +52,17 @@ resource "aws_api_gateway_integration" "lambda_options" {
   }
 }
 
+resource "aws_api_gateway_method_response" "post_200" {
+  rest_api_id = aws_api_gateway_rest_api.contacts.id
+  resource_id = aws_api_gateway_resource.contacts.id
+  http_method = aws_api_gateway_method.post.http_method
+  status_code = "200"
+
+  response_parameters = {
+    "method.response.header.Access-Control-Allow-Origin" = true
+  }
+}
+
 # OPTIONS method response -tells browser which CORS headers to expect
 resource "aws_api_gateway_method_response" "options_200" {
   rest_api_id = aws_api_gateway_rest_api.contacts.id
@@ -87,12 +98,31 @@ resource "aws_lambda_permission" "apigw" {
   action        = "lambda:InvokeFunction"
   function_name = var.lambda_function_name
   principal     = "apigateway.amazonaws.com"
-  source_arn    = "${aws_api_gateway_rest_api.contacts.arn}/prod/POST/contact"
+  
+  # Fix: was /prod/POST/contact — wrong path and wrong stage
+  source_arn = "${aws_api_gateway_rest_api.contacts.execution_arn}/*/POST/contacts"
 }
 
 # Deployment - locks in the current API configuration
 resource "aws_api_gateway_deployment" "prod" {
   rest_api_id = aws_api_gateway_rest_api.contacts.id
+
+  triggers = {
+    redeployment = sha1(jsonencode([
+      aws_api_gateway_resource.contacts, # path changes
+      aws_api_gateway_method.post,       # method changes
+      aws_api_gateway_method.options,
+      aws_api_gateway_integration.lambda_post, # Lambda URI changes
+      aws_api_gateway_integration.lambda_options,
+      aws_api_gateway_method_response.options_200,
+      aws_api_gateway_method_response.post_200,
+      aws_api_gateway_integration_response.options,
+    ]))
+  }
+
+  lifecycle {
+    create_before_destroy = true
+  }
 
   depends_on = [aws_api_gateway_integration.lambda_options, aws_api_gateway_integration.lambda_post]
 }
