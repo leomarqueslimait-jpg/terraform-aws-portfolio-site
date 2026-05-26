@@ -199,39 +199,33 @@ No hardcoded account IDs, bucket names, or ARNs in the codebase — all environm
 
 ---
 
-## Lessons Learned — Things to Watch Next Time
+## Design Decisions and Technical Notes
 
 ### IAM scoping vs Terraform's S3 backend behavior
 
-My instinct was to lock down the Terraform role to the exact state file — something like:
+Scoping the Terraform role to a single state file path is not achievable due to how the S3 backend operates. On every `terraform init`, the backend issues `ListBucket` calls against the `env:/` prefix to detect workspaces and against the parent prefix to verify state file existence. `ListBucket` is a bucket-level permission in AWS — it cannot be scoped to a specific object key.
 
-```
-arn:aws:s3:::projects-tf-state-new/bootstrap-portfolio.../terraform.tfstate
-```
+The correct permission split is:
+- Object-level actions (`GetObject`, `PutObject`, `DeleteObject`) → scoped to the project prefix with `/*`
+- `ListBucket` → bucket-level, constrained via a prefix condition to limit visibility
 
-Least privilege, clean, makes sense in theory. The problem is that Terraform's S3 backend doesn't just read and write one file. Every time it initializes, it also lists the `env:/` prefix to check for workspaces, and lists the parent prefix to verify the state file exists. All of that is `ListBucket` — and `ListBucket` is a bucket-level permission in AWS. You can't scope it to a single file, only to a prefix.
+Isolation between projects is enforced at the object-action level. Even with `ListBucket` granted broadly, a role scoped to one prefix cannot read or write another project's state.
 
-So the correct split is:
-- Object-level actions (`GetObject`, `PutObject`, `DeleteObject`) → scoped to your prefix with `/*`
-- `ListBucket` → must be bucket-level, use a prefix condition to limit what it can see, and explicitly allow `env:/*`
+### Bootstrap must be applied locally before pipeline changes take effect
 
-The security you actually get comes from scoping the object actions to your prefix — other projects' state files are protected even if the role can list the bucket. `ListBucket` and object access are two separate permission layers in S3 and need to be treated separately.
+IAM policy changes in `bootstrap/main.tf` do not take effect until `terraform apply` is run locally. The pipeline assumes a role and receives whatever permissions are attached to it in AWS at runtime — not what exists in local configuration files.
 
-### Bootstrap changes need a local apply before the pipeline can use them
+A `403 AccessDenied` from the pipeline after a bootstrap change is the expected symptom. If the pipeline fails on S3 operations but the same role works via the AWS CLI locally, verify that bootstrap has been applied since the last IAM modification.
 
-This one cost a few hours. When you edit IAM policies in `bootstrap/main.tf`, those changes don't reach AWS until you run `terraform apply` locally. The pipeline assumes a role — but it gets whatever policy is actually attached to that role in AWS at that moment, not what's in your local files.
-
-The error (`SignatureDoesNotMatch` → then `AccessDenied`) was misleading because it pointed at credentials and region, not permissions. Next time: if the pipeline is 403ing on S3 and local AWS CLI works fine with the same role, check whether bootstrap was applied after the last IAM change.
-
-The rule going forward:
-- `bootstrap/` changes → always apply locally, it controls the roles and state bucket everything else depends on
-- `infra/` changes → let the pipeline handle it, that's what it's there for
+Operational rule:
+- `bootstrap/` changes → apply locally before pushing; this layer controls authentication and state storage that everything else depends on
+- `infra/` changes → handled entirely by the pipeline
 
 ### OIDC and IAM roles belong in bootstrap, not in a module
 
-The initial design had OIDC and the IAM roles inside `modules/oidc/` called from `infra/`. That created a deadlock — the pipeline needs the roles to exist to run `infra/`, but the roles only exist after `infra/` runs. No way out of that loop.
+Placing the OIDC provider and IAM roles inside a module called from `infra/` creates a circular dependency — the pipeline requires the roles to exist before it can run `infra/`, but the roles only exist after `infra/` applies. Bootstrap breaks this cycle by provisioning authentication infrastructure once, locally, before the pipeline is active.
 
-Moving them to `bootstrap/` as flat resources solved it. I also had to think carefully about the CloudFront permissions — at bootstrap time the distribution doesn't exist yet, so I couldn't scope the IAM policy to a specific ARN. The permissions stay broad (all distributions in the account). Accepted tradeoff — `cloudfront:CreateInvalidation` is non-destructive.
+CloudFront permissions are intentionally kept broad at the account level rather than scoped to a specific distribution ARN. The distribution does not exist at bootstrap time, so the ARN is not available. `cloudfront:CreateInvalidation` is a non-destructive action, making this an acceptable tradeoff.
 
 ---
 
@@ -244,30 +238,22 @@ Moving them to `bootstrap/` as flat resources solved it. I also had to think car
 | `BUCKET_NAME` | S3 static site bucket name — from `infra` output |
 | `CLOUDFRONT_DISTRIBUTION_ID` | CloudFront distribution ID — from `infra` output |
 
-### API Gateway CORS and Lambda permissions
+### API Gateway CORS and Lambda invocation permissions
 
-Getting the contact form to actually work end-to-end took longer than expected, and the errors were misleading the whole way through.
+CORS errors surfaced in the browser during end-to-end testing of the contact form. The Lambda function was returning the correct headers, and the OPTIONS integration response was properly configured with `aws_api_gateway_method_response` and `aws_api_gateway_integration_response`. The `create_before_destroy = true` lifecycle rule was also in place on the deployment resource to prevent stage detachment errors during updates.
 
-The first symptom was `CORS Missing Allow Origin` in the browser. My Lambda was already returning the right headers, so I assumed the issue was in the OPTIONS integration response. I added `aws_api_gateway_method_response` for OPTIONS with the correct `response_parameters`, added `aws_api_gateway_integration_response` with the actual header values, and added `create_before_destroy = true` on the deployment to avoid the stage detachment error AWS throws when you try to delete a deployment that still has an active stage pointing at it.
-
-None of that fixed it. The browser was still blocking the request.
-
-What actually broke it was two things in the `aws_lambda_permission` resource:
+The root cause was in the `aws_lambda_permission` resource:
 
 ```hcl
-# Wrong — used .arn instead of .execution_arn, and wrong path
+# Incorrect — .arn does not match what API Gateway checks, and path was wrong
 source_arn = "${aws_api_gateway_rest_api.contacts.arn}/prod/POST/contact"
 
-# Right
+# Correct
 source_arn = "${aws_api_gateway_rest_api.contacts.execution_arn}/*/POST/contacts"
 ```
 
-`.arn` and `.execution_arn` are different attributes on the same resource. The permission needs `execution_arn` — that's the ARN AWS checks when API Gateway tries to invoke Lambda. Using `.arn` creates a permission that never matches, so API Gateway silently returns a 500 before Lambda even starts. No CloudWatch log group gets created because Lambda was never invoked.
+`execution_arn` is the ARN AWS validates when API Gateway attempts to invoke Lambda. Using `.arn` produces a permission that never matches, causing API Gateway to return a 500 before Lambda is invoked — which means no CloudWatch log group is created and no Lambda logs are available for debugging. The CORS error in the browser was a symptom of this upstream failure, not a CORS misconfiguration.
 
-The path was also wrong — `/contact` instead of `/contacts`. Small typo, same result.
+Diagnostic rule: if no CloudWatch log group exists for a Lambda after several invocations, the function has never been called. The issue is in the API Gateway invocation permission, not the function code.
 
-Because Lambda never ran, CORS headers were never added to any response. The browser saw a 500 with no `Access-Control-Allow-Origin` header and reported it as a CORS error. The real error was a permissions error one layer deeper.
-
-The rule going forward: if the CloudWatch log group for a Lambda doesn't exist after a few test invocations, Lambda has never been called — which means the problem is in API Gateway's permission to invoke it, not in the Lambda code itself.
-
-I also added a `triggers` block with `sha1(jsonencode([...]))` on the deployment resource. API Gateway deployments are snapshots — if you change an integration or method response without forcing a new deployment, the stage keeps running the old config. The triggers block hashes all the relevant resources and creates a new deployment whenever anything inside them changes. Running `terraform apply` twice with no changes produces the same hash both times, so no unnecessary redeployment happens.
+A `triggers` block using `sha1(jsonencode([...]))` is applied to the deployment resource to ensure API Gateway redeployments occur whenever integration or method configuration changes. Without this, the stage continues serving the previous deployment snapshot regardless of configuration updates. The hash is deterministic — identical configuration produces the same value, so no unnecessary redeployments occur.
