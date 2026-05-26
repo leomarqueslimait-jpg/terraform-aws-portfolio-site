@@ -54,6 +54,14 @@ module "api_gateway" {
   tags                 = local.tags
 }
 
+module "ses" {
+  source       = "../modules/ses"
+  domain_name  = var.domain_name
+  aws_region   = var.aws_region
+  project_name = var.project_name
+  tags         = local.tags
+}
+
 module "route53" {
   source                                 = "../modules/route53"
   domain_name                            = var.domain_name

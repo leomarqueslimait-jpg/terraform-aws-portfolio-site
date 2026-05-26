@@ -17,3 +17,14 @@ output "cloudfront_distribution_id" {
   description = "Cloudfront distribution ID - used for cache invalidtaion"
   value       = module.cloudfront.distribution_id
 }
+
+output "smtp_username" {
+  description = "SES SMTP username (IAM access key ID)"
+  value       = module.ses.smtp_username
+}
+
+output "smtp_secret" {
+  description = "IAM secret key - use to derive SMTP password (see Gmail setup steps)"
+  value       = module.ses.smtp_secret
+  sensitive   = true
+}
