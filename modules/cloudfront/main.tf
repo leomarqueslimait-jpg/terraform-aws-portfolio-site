@@ -1,6 +1,6 @@
 #oac - Original Access control - the key that lets cloudfront read your private S3
 resource "aws_cloudfront_origin_access_control" "oac" {
-  name                              = "portfolio-oac"
+  name                              = "${var.domain_name}-oac"
   origin_access_control_origin_type = "s3"
   signing_behavior                  = "always"
   signing_protocol                  = "sigv4"
@@ -10,16 +10,16 @@ resource "aws_cloudfront_distribution" "cdn" {
   aliases             = [var.domain_name, "www.${var.domain_name}"]
   enabled             = true
   default_root_object = "index.html"
-  comment             = "Portfolio site CDN"
+  comment             = "${var.domain_name} CDN"
 
   origin {
     domain_name              = var.bucket_regional_domain
-    origin_id                = "s3-portfolio" #name tag
+    origin_id                = "s3-${var.domain_name}" #name tag
     origin_access_control_id = aws_cloudfront_origin_access_control.oac.id
   }
 
   default_cache_behavior {
-    target_origin_id       = "s3-portfolio" #send traffic to this origin
+    target_origin_id       = "s3-${var.domain_name}" #send traffic to this origin
     viewer_protocol_policy = "redirect-to-https"
     allowed_methods        = ["GET", "HEAD"]
     cached_methods         = ["GET", "HEAD"]
@@ -54,7 +54,7 @@ resource "aws_cloudfront_distribution" "cdn" {
   price_class = "PriceClass_200"
 
 
-  tags = merge(var.tags, { Name = "portfolio-cdn" })
+  tags = merge(var.tags, { Name = "${var.domain_name}-cdn" })
 }
 
 data "aws_iam_policy_document" "allow_cloudfront" {

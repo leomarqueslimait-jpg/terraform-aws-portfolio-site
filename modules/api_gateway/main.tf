@@ -44,7 +44,6 @@ resource "aws_api_gateway_integration" "lambda_post" {
 resource "aws_api_gateway_integration" "lambda_options" {
   rest_api_id             = aws_api_gateway_rest_api.contacts.id
   resource_id             = aws_api_gateway_resource.contacts.id
-  integration_http_method = "POST"
   http_method             = aws_api_gateway_method.options.http_method
   type                    = "MOCK"
   request_templates = {
