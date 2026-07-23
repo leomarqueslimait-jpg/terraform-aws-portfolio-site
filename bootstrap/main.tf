@@ -67,6 +67,16 @@ data "aws_iam_policy_document" "terraform_permissions" {
     ]
   }
 
+  # S3 - students subdomain site bucket
+  statement {
+    effect  = "Allow"
+    actions = ["s3:*"]
+    resources = [
+      "arn:aws:s3:::leonardomarqueslima-students",
+      "arn:aws:s3:::leonardomarqueslima-students/*"
+    ]
+  }
+
   # CloudFront - scoped to account (tightened to specific ARN after first infra apply)
   statement {
     effect  = "Allow"
