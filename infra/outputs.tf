@@ -28,13 +28,3 @@ output "smtp_secret" {
   value       = module.ses.smtp_secret
   sensitive   = true
 }
-
-output "students_bucket_name" {
-  description = "Name of the students subdomain S3 bucket - used for syncing site files"
-  value       = module.students_bucket.bucket_id
-}
-
-output "students_cloudfront_distribution_id" {
-  description = "Students subdomain CloudFront distribution ID - used for cache invalidation"
-  value       = aws_cloudfront_distribution.students.id
-}

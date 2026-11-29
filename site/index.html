@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Leonardo Marques Lima — Cloud Engineer (AWS &amp; Terraform)</title>
-<meta name="description" content="Cloud Engineer specializing in AWS and Terraform. CCNA &amp; AWS Solutions Architect Associate. Available for hire and freelance infrastructure work." />
+<title>Leonardo Marques Lima — Contact Center Engineer (Amazon Connect)</title>
+<meta name="description" content="Contact Center Engineer specializing in Amazon Connect, Amazon Lex V2 bots, Amazon Bedrock generative AI agents, Python Lambda and DynamoDB. AWS Solutions Architect Associate &amp; CCNA." />
 <meta name="author" content="Leonardo Marques Lima" />
-<meta property="og:title" content="Leonardo Marques Lima — Cloud Engineer" />
-<meta property="og:description" content="AWS &amp; Terraform infrastructure projects. Available for hire and freelance work." />
+<meta property="og:title" content="Leonardo Marques Lima — Contact Center Engineer" />
+<meta property="og:description" content="AI-powered omnichannel contact centers on Amazon Connect — Lex V2, Bedrock agents, Python Lambda, DynamoDB." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://leonardomarqueslima.com" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☁️</text></svg>" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎧</text></svg>" />
 <style>
   :root {
     --bg:       #060810;
@@ -396,6 +396,15 @@
     transition: all 0.18s ease;
     cursor: default;
   }
+  .stack-sub {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: var(--muted-2);
+    text-transform: uppercase;
+    margin: 28px 0 12px;
+  }
+  .stack-sub:first-of-type { margin-top: 0; }
   .chip .sq {
     width: 8px; height: 8px;
     border-radius: 2px;
@@ -580,6 +589,98 @@
   }
   footer span { color: var(--accent); }
 
+  /* === JOURNEY === */
+  .journey {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    position: relative;
+    margin-top: 8px;
+  }
+  @media (max-width: 860px) { .journey { grid-template-columns: 1fr; gap: 14px; } .journey .wire { display: none; } }
+  .journey .wire {
+    position: absolute;
+    top: 38px; left: 10%; right: 10%;
+    height: 2px;
+    background: var(--border-2);
+    overflow: hidden;
+    z-index: 0;
+  }
+  .journey .wire::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -30%;
+    width: 30%; height: 100%;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+    animation: packet 2.6s linear infinite;
+  }
+  @keyframes packet { to { left: 100%; } }
+  .node {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 0 10px;
+  }
+  .node .icon {
+    width: 76px; height: 76px;
+    margin: 0 auto 14px;
+    border-radius: 18px;
+    display: grid; place-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border-2);
+    font-size: 1.7rem;
+    box-shadow: 0 0 0 6px var(--bg);
+    transition: all 0.2s;
+  }
+  .node:hover .icon { border-color: var(--accent); box-shadow: 0 0 0 6px var(--bg), 0 0 28px rgba(0,229,255,0.25); }
+  .node h4 { font-family: var(--mono); font-size: 0.85rem; margin-bottom: 6px; color: var(--text); }
+  .node p { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+  .node .svc { display: inline-block; margin-top: 8px; font-family: var(--mono); font-size: 0.68rem; color: var(--accent); }
+
+  /* === STATS === */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 28px;
+  }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .stat .k {
+    font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em;
+    background: linear-gradient(100deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .stat .l { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.05em; }
+
+  /* === EXPERTISE === */
+  .xgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 760px) { .xgrid { grid-template-columns: 1fr; } }
+  .xcard {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+    transition: all 0.22s ease;
+  }
+  .xcard:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+  .xicon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: grid; place-items: center;
+    background: var(--panel-2); color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .xcard h3 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 6px; }
+  .xcard p { color: var(--muted-2); font-size: 0.95rem; margin-bottom: 18px; }
+  .xcard ul { list-style: none; display: grid; gap: 9px; }
+  .xcard li { display: flex; align-items: center; gap: 12px; font-size: 0.92rem; color: var(--text); }
+  .xcard li::before { content: ''; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); flex-shrink: 0; }
+
   /* === REVEAL === */
   .reveal {
     opacity: 0;
@@ -604,12 +705,12 @@
 
 <nav>
   <div class="inner">
-    <div class="brand">~$ leo.cloud<span class="cursor"></span></div>
+    <div class="brand">~$ leo.connect<span class="cursor"></span></div>
     <ul>
       <li><a href="#about">about</a></li>
+      <li><a href="#journey">journey</a></li>
       <li><a href="#stack">stack</a></li>
-      <li><a href="#projects">projects</a></li>
-      <li><a href="#hire">hire</a></li>
+      <li><a href="#expertise">expertise</a></li>
       <li><a href="#contact">contact</a></li>
     </ul>
   </div>
@@ -618,18 +719,14 @@
 <!-- HERO -->
 <header class="wrap hero">
   <div>
-    <div class="pretag"><span class="dot"></span> Available for hire &amp; freelance</div>
+    <div class="pretag"><span class="dot"></span> Amazon Connect · Lex V2 · Bedrock · Python</div>
     <h1>
       <span class="name">Leonardo<br/>Marques Lima</span>
-      <span class="title">Cloud Engineer</span>
+      <span class="title">Contact Center Engineer</span>
     </h1>
-    <p class="sub">I build production-grade infrastructure on <strong>AWS</strong> with <strong>Terraform</strong> — networks, containers, CI/CD pipelines, serverless backends.</p>
+    <p class="sub">I build <strong>AI-powered contact centers on Amazon Connect</strong>. Callers talk to <strong>Lex V2 bots</strong> that understand them, <strong>Bedrock agents</strong> that answer with real context, and <strong>Python Lambdas</strong> that pull live data from DynamoDB in milliseconds. When a person is needed, the contact reaches the right agent with the full story.</p>
     <div class="ctas">
-      <a class="btn primary" href="#hire">Hire me</a>
-      <a class="btn" href="https://github.com/leomarqueslimait-jpg" target="_blank" rel="noopener">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
-        GitHub
-      </a>
+      <a class="btn primary" href="#journey">See how I build it</a>
       <a class="btn" href="https://www.linkedin.com/in/leomarqueslima/" target="_blank" rel="noopener">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.4v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
         LinkedIn
@@ -640,14 +737,14 @@
         <span class="term-dot r"></span>
         <span class="term-dot y"></span>
         <span class="term-dot g"></span>
-        <span class="term-label">bash — infra/</span>
+        <span class="term-label">cloudwatch — contact trace</span>
       </div>
       <div class="term-body">
-        <span class="ln"><span class="p">leo@aws</span> <span class="info">~/infra</span> $ <span class="cmd">terraform</span> <span class="arg">apply</span> -auto-approve</span>
-        <span class="ln com"># Plan: 24 to add, 0 to change, 0 to destroy.</span>
-        <span class="ln"><span class="ok">Apply complete!</span> Resources: 24 added, 0 changed, 0 destroyed.</span>
-        <span class="ln"><span class="info">Outputs:</span></span>
-        <span class="ln"><span class="cmd">api_endpoint</span> = "https://nbo4lw6p85.execute-api.us-east-1.amazonaws.com/prod/contacts"</span>
+        <span class="ln"><span class="p">[connect]</span> inbound contact · channel=<span class="arg">VOICE</span></span>
+        <span class="ln"><span class="p">[lex-v2]</span>  intent=<span class="cmd">CheckAppointment</span> confidence=<span class="ok">0.96</span></span>
+        <span class="ln"><span class="p">[lambda]</span>  python3.12 · dynamodb.get_item → <span class="ok">200</span> <span class="info">(38 ms)</span></span>
+        <span class="ln"><span class="p">[bedrock]</span> agent answered · knowledge base hit</span>
+        <span class="ln"><span class="ok">✓ resolved in self-service</span> <span class="com"># no queue, no hold music</span></span>
       </div>
     </div>
   </div>
@@ -665,12 +762,12 @@
 <section id="about">
   <div class="wrap">
     <div class="section-label reveal">// 01 — about</div>
-    <h2 class="reveal">Who I am</h2>
+    <h2 class="reveal">I engineer conversations</h2>
     <div class="about-grid">
       <div class="about-text">
-        <p class="reveal">My background is in networking — <strong>CCNA-certified</strong> — which gave me a deep foundation in how traffic actually flows between environments. I've taken that into the cloud, where I now design and ship AWS infrastructure end-to-end with Terraform.</p>
-        <p class="reveal">I care about the parts of cloud work that are easy to skip: solid CI/CD with PR reviews, <strong>OIDC instead of long-lived keys</strong>, security scanning in the pipeline, and READMEs that someone other than me can actually follow.</p>
-        <p class="reveal">I'm currently looking for a full-time Cloud / DevOps Engineer role and take on freelance infrastructure projects on the side. If you're a small team that needs a Terraform foundation laid down properly — that's exactly the work I love doing.</p>
+        <p class="reveal">I'm a <strong>Contact Center Engineer</strong> specializing in <strong>Amazon Connect</strong>. I design and run omnichannel contact centers (voice, chat and tasks) with experience in the <strong>healthcare industry</strong> and <strong>large enterprise</strong>.</p>
+        <p class="reveal">I build <strong>Amazon Lex V2</strong> bots for natural-language IVR and chat, and connect them to <strong>Amazon Bedrock agents</strong> for generative AI self-service that knows when to hand off to a person. Behind every flow are <strong>Python Lambda</strong> functions, <strong>DynamoDB</strong> tables and <strong>API Gateway</strong> integrations that give the bot and the agent live data. I've also taken over and stabilized legacy contact flows, and worked with <strong>Cisco contact center</strong> teams on hybrid environments.</p>
+        <p class="reveal">My background is in networking (<strong>CCNA</strong>) and AWS architecture (<strong>Solutions Architect</strong>), so I understand the telephony and the infrastructure underneath, and I build it all as code with <strong>Terraform</strong> and CI/CD.</p>
       </div>
       <aside class="certs-card reveal">
         <h3>Certifications</h3>
@@ -690,6 +787,56 @@
         </a>
       </aside>
     </div>
+    <div class="stats">
+      <div class="stat reveal"><div class="k">Lex V2</div><div class="l">voice &amp; chat bots</div></div>
+      <div class="stat reveal"><div class="k">Bedrock</div><div class="l">generative AI agents</div></div>
+      <div class="stat reveal"><div class="k">Python</div><div class="l">serverless Lambda</div></div>
+      <div class="stat reveal"><div class="k">IaC</div><div class="l">terraform · ci/cd</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="dim" />
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="wrap">
+    <div class="section-label reveal">// 02 — the contact journey</div>
+    <h2 class="reveal">From "hello" to resolved</h2>
+    <p class="lead reveal">This is the architecture I build. Each step is a place to save the caller time and cut cost per contact.</p>
+    <div class="journey">
+      <div class="wire" aria-hidden="true"></div>
+      <div class="node reveal">
+        <div class="icon">📞</div>
+        <h4>Customer</h4>
+        <p>Calls, chats or opens a task, all through one routing engine.</p>
+        <span class="svc">Amazon Connect</span>
+      </div>
+      <div class="node reveal">
+        <div class="icon">🗣️</div>
+        <h4>Understand</h4>
+        <p>Natural-language intents, slots and multi-turn dialogs, with no "press 1".</p>
+        <span class="svc">Amazon Lex V2</span>
+      </div>
+      <div class="node reveal">
+        <div class="icon">⚡</div>
+        <h4>Enrich</h4>
+        <p>Python Lambdas look up the caller, check state and choose the route.</p>
+        <span class="svc">Lambda · DynamoDB · API GW</span>
+      </div>
+      <div class="node reveal">
+        <div class="icon">🤖</div>
+        <h4>Resolve</h4>
+        <p>Generative AI answers from approved knowledge, with guardrails.</p>
+        <span class="svc">Amazon Bedrock Agents</span>
+      </div>
+      <div class="node reveal">
+        <div class="icon">🎧</div>
+        <h4>Escalate</h4>
+        <p>Skills-based routing to an agent who already sees the full context.</p>
+        <span class="svc">Queues · Routing Profiles</span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -698,143 +845,110 @@
 <!-- STACK -->
 <section id="stack">
   <div class="wrap">
-    <div class="section-label reveal">// 02 — stack</div>
-    <h2 class="reveal">Tools I reach for</h2>
-    <p class="lead reveal">Day-to-day, production-tested.</p>
+    <div class="section-label reveal">// 03 — toolkit</div>
+    <h2 class="reveal">Skills &amp; stack</h2>
+    <p class="lead reveal">The skills employers ask for in Amazon Connect roles, which I use every day.</p>
+    <h3 class="stack-sub reveal">Contact Center · Amazon Connect</h3>
+    <div class="stack-grid">
+      <div class="chip reveal"><span class="sq"></span>Contact Flows &amp; Flow Modules</div>
+      <div class="chip reveal"><span class="sq"></span>Omnichannel: Voice · Chat · Tasks</div>
+      <div class="chip reveal"><span class="sq"></span>Queues &amp; Routing Profiles</div>
+      <div class="chip reveal"><span class="sq"></span>Skills-Based Routing</div>
+      <div class="chip reveal"><span class="sq"></span>Natural-Language IVR</div>
+      <div class="chip reveal"><span class="sq"></span>Contact Lens Analytics</div>
+      <div class="chip reveal"><span class="sq"></span>Customer Profiles</div>
+      <div class="chip reveal"><span class="sq"></span>Agent Workspace / CCP</div>
+      <div class="chip reveal"><span class="sq"></span>Streams API / CTI</div>
+      <div class="chip reveal"><span class="sq"></span>Telephony · DIDs · SIP</div>
+    </div>
+    <h3 class="stack-sub reveal">Conversational &amp; Generative AI</h3>
+    <div class="stack-grid">
+      <div class="chip reveal"><span class="sq"></span>Amazon Lex V2</div>
+      <div class="chip reveal"><span class="sq"></span>Intents · Slots · Dialog Hooks</div>
+      <div class="chip reveal"><span class="sq"></span>Amazon Bedrock Agents</div>
+      <div class="chip reveal"><span class="sq"></span>Bedrock Knowledge Bases (RAG)</div>
+      <div class="chip reveal"><span class="sq"></span>Bedrock Guardrails</div>
+      <div class="chip reveal"><span class="sq"></span>Prompt Engineering</div>
+      <div class="chip reveal"><span class="sq"></span>Amazon Q in Connect</div>
+      <div class="chip reveal"><span class="sq"></span>Amazon Polly</div>
+    </div>
+    <h3 class="stack-sub reveal">Serverless &amp; Data</h3>
+    <div class="stack-grid">
+      <div class="chip reveal"><span class="sq"></span>Python (Lambda)</div>
+      <div class="chip reveal"><span class="sq"></span>DynamoDB</div>
+      <div class="chip reveal"><span class="sq"></span>API Gateway / REST</div>
+      <div class="chip reveal"><span class="sq"></span>EventBridge</div>
+      <div class="chip reveal"><span class="sq"></span>Kinesis · CTR Streams</div>
+      <div class="chip reveal"><span class="sq"></span>S3</div>
+      <div class="chip reveal"><span class="sq"></span>CloudWatch &amp; Logs Insights</div>
+      <div class="chip reveal"><span class="sq"></span>IAM</div>
+    </div>
+    <h3 class="stack-sub reveal">Platform &amp; DevOps</h3>
     <div class="stack-grid">
       <div class="chip reveal"><span class="sq"></span>Terraform</div>
-      <div class="chip reveal"><span class="sq"></span>AWS</div>
-      <div class="chip reveal"><span class="sq"></span>VPC / Networking</div>
-      <div class="chip reveal"><span class="sq"></span>ECS Fargate</div>
-      <div class="chip reveal"><span class="sq"></span>RDS</div>
-      <div class="chip reveal"><span class="sq"></span>S3 + CloudFront</div>
-      <div class="chip reveal"><span class="sq"></span>Lambda</div>
-      <div class="chip reveal"><span class="sq"></span>API Gateway</div>
-      <div class="chip reveal"><span class="sq"></span>DynamoDB</div>
-      <div class="chip reveal"><span class="sq"></span>IAM / OIDC</div>
-      <div class="chip reveal"><span class="sq"></span>Route 53 + ACM</div>
-      <div class="chip reveal"><span class="sq"></span>GitHub Actions</div>
-      <div class="chip reveal"><span class="sq"></span>Checkov</div>
-      <div class="chip reveal"><span class="sq"></span>Linux</div>
-      <div class="chip reveal"><span class="sq"></span>Bash / Python</div>
+      <div class="chip reveal"><span class="sq"></span>GitHub Actions · OIDC</div>
+      <div class="chip reveal"><span class="sq"></span>CloudFormation</div>
+      <div class="chip reveal"><span class="sq"></span>Cisco CC Coexistence</div>
+      <div class="chip reveal"><span class="sq"></span>HIPAA-Aware Design</div>
+      <div class="chip reveal"><span class="sq"></span>Networking (CCNA)</div>
+      <div class="chip reveal"><span class="sq"></span>Linux · Bash</div>
     </div>
   </div>
 </section>
 
 <hr class="dim" />
 
-<!-- PROJECTS -->
-<section id="projects">
+<!-- EXPERTISE -->
+<section id="expertise">
   <div class="wrap">
-    <div class="section-label reveal">// 03 — projects</div>
-    <h2 class="reveal">Featured Projects</h2>
-    <p class="lead reveal">All Terraform. All on AWS. Full READMEs and architecture diagrams in every repo.</p>
-    <div class="projects-list">
-
-      <article class="project reveal">
-        <div class="proj-head">
-          <h3><a href="https://github.com/leomarqueslimait-jpg/terraform-aws-hub-spoke" target="_blank" rel="noopener">terraform-aws-hub-spoke</a></h3>
-          <span class="proj-num">// 01</span>
-        </div>
-        <p><strong>Hub-and-spoke network architecture on AWS.</strong> Centralized hub VPC with multiple spoke VPCs connected via Transit Gateway — the standard enterprise pattern for isolated workloads that share egress, DNS, and on-prem connectivity through a single point.</p>
-        <div class="tags">
-          <span class="tag">Terraform</span>
-          <span class="tag">Transit Gateway</span>
-          <span class="tag">VPC</span>
-          <span class="tag">Networking</span>
-          <span class="tag">Multi-account ready</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/leomarqueslimait-jpg/terraform-aws-hub-spoke" target="_blank" rel="noopener">→ View repo</a>
-          <a href="https://github.com/leomarqueslimait-jpg/terraform-aws-hub-spoke#readme" target="_blank" rel="noopener">→ README</a>
-        </div>
+    <div class="section-label reveal">// 04 — expertise</div>
+    <h2 class="reveal">What I deliver</h2>
+    <p class="lead reveal">From the first "hello" to the back-end systems behind it.</p>
+    <div class="xgrid">
+      <article class="xcard reveal">
+        <div class="xicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/></svg></div>
+        <h3>Amazon Connect</h3>
+        <p>Design, build and operation of AWS's cloud contact center.</p>
+        <ul>
+          <li>Omnichannel voice, chat and tasks</li>
+          <li>Contact flows, routing and queue design</li>
+          <li>Cisco and legacy platform coexistence</li>
+          <li>Contact Lens analytics and reporting</li>
+        </ul>
       </article>
-
-      <article class="project reveal">
-        <div class="proj-head">
-          <h3><a href="https://github.com/leomarqueslimait-jpg/terraform-aws-portfolio-site" target="_blank" rel="noopener">terraform-aws-portfolio-site</a></h3>
-          <span class="proj-num">// 02</span>
-        </div>
-        <p><strong>Static website with full CI/CD pipeline.</strong> S3 + CloudFront + Route 53 + ACM managed by Terraform. GitHub Actions runs <code style="font-family:var(--mono);background:var(--panel-2);padding:1px 6px;border-radius:4px;font-size:0.85em;">terraform plan</code> on every PR and <code style="font-family:var(--mono);background:var(--panel-2);padding:1px 6px;border-radius:4px;font-size:0.85em;">apply</code> on merge. OIDC auth — zero long-lived secrets. Serverless contact form via Lambda + API Gateway + DynamoDB.</p>
-        <div class="tags">
-          <span class="tag">Terraform</span>
-          <span class="tag">S3</span>
-          <span class="tag">CloudFront</span>
-          <span class="tag">Lambda</span>
-          <span class="tag">API Gateway</span>
-          <span class="tag">DynamoDB</span>
-          <span class="tag">GitHub Actions</span>
-          <span class="tag">OIDC</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/leomarqueslimait-jpg/terraform-aws-portfolio-site" target="_blank" rel="noopener">→ View repo</a>
-          <a href="https://github.com/leomarqueslimait-jpg/terraform-aws-portfolio-site#readme" target="_blank" rel="noopener">→ README</a>
-        </div>
+      <article class="xcard reveal">
+        <div class="xicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg></div>
+        <h3>Lex V2 Conversational AI</h3>
+        <p>Natural-language IVR and chat bots that understand callers.</p>
+        <ul>
+          <li>Intents, slots and multi-turn dialogs</li>
+          <li>Natural-language IVR, no "press 1"</li>
+          <li>Dialog and fulfillment code hooks</li>
+          <li>Seamless handoff to live agents</li>
+        </ul>
       </article>
-
-      <article class="project reveal">
-        <div class="proj-head">
-          <h3><a href="https://github.com/leomarqueslimait-jpg/terraform-aws-ecs-fargate" target="_blank" rel="noopener">terraform-aws-ecs-fargate</a></h3>
-          <span class="proj-num">// 03</span>
-        </div>
-        <p><strong>Three-tier application on ECS Fargate + RDS.</strong> Serverless containers behind an Application Load Balancer, talking to a private RDS database in a multi-AZ VPC. Public, app, and data subnets cleanly separated — exactly the layered design you'd run in production.</p>
-        <div class="tags">
-          <span class="tag">Terraform</span>
-          <span class="tag">ECS Fargate</span>
-          <span class="tag">RDS</span>
-          <span class="tag">ALB</span>
-          <span class="tag">VPC</span>
-          <span class="tag">Multi-AZ</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/leomarqueslimait-jpg/terraform-aws-ecs-fargate" target="_blank" rel="noopener">→ View repo</a>
-          <a href="https://github.com/leomarqueslimait-jpg/terraform-aws-ecs-fargate#readme" target="_blank" rel="noopener">→ README</a>
-        </div>
+      <article class="xcard reveal">
+        <div class="xicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9z"/><path d="M19 3v4M17 5h4"/></svg></div>
+        <h3>Generative AI with Bedrock</h3>
+        <p>AI self-service that answers with real context, safely.</p>
+        <ul>
+          <li>Amazon Bedrock agents</li>
+          <li>Knowledge bases (RAG) for accurate answers</li>
+          <li>Guardrails and prompt engineering</li>
+          <li>Integration into Connect contact flows</li>
+        </ul>
       </article>
-
-    </div>
-    <p style="margin-top:28px;text-align:center;" class="reveal">
-      <a class="btn" href="https://github.com/leomarqueslimait-jpg?tab=repositories" target="_blank" rel="noopener">All repositories →</a>
-    </p>
-  </div>
-</section>
-
-<hr class="dim" />
-
-<!-- HIRE -->
-<section id="hire">
-  <div class="wrap">
-    <div class="hire-card reveal">
-      <div class="section-label">// 04 — freelance &amp; contract</div>
-      <h2>Let's work together</h2>
-      <p class="lead">Available for short and medium-term cloud infrastructure projects. If you need Terraform laid down properly the first time — or someone to clean up infrastructure that grew faster than the docs did — I'd love to help.</p>
-      <div class="services">
-        <div class="service">
-          <h4>AWS Foundations</h4>
-          <p>Greenfield setup: VPCs, IAM, state backend, environments. Done right from day one.</p>
-        </div>
-        <div class="service">
-          <h4>CI/CD Pipelines</h4>
-          <p>GitHub Actions + OIDC, PR-based plan/apply, security scanning. No manual applies.</p>
-        </div>
-        <div class="service">
-          <h4>Container Workloads</h4>
-          <p>ECS Fargate or EKS, ALB, autoscaling, RDS — production-ready, multi-AZ.</p>
-        </div>
-        <div class="service">
-          <h4>Network Architecture</h4>
-          <p>Hub-and-spoke, Transit Gateway, VPC peering, hybrid connectivity.</p>
-        </div>
-        <div class="service">
-          <h4>Serverless Backends</h4>
-          <p>Lambda + API Gateway + DynamoDB. Contact forms, webhooks, event-driven pipelines.</p>
-        </div>
-        <div class="service">
-          <h4>Code &amp; Cost Review</h4>
-          <p>Audit your Terraform, tighten IAM, find drift, surface unused resources.</p>
-        </div>
-      </div>
-      <a class="btn primary" href="#contact">Get in touch →</a>
+      <article class="xcard reveal">
+        <div class="xicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <h3>Serverless Integrations</h3>
+        <p>Python back-end that powers every flow in real time.</p>
+        <ul>
+          <li>Python Lambda functions</li>
+          <li>DynamoDB caller and session data</li>
+          <li>API Gateway and REST integrations</li>
+          <li>Terraform and CI/CD for repeatable deploys</li>
+        </ul>
+      </article>
     </div>
   </div>
 </section>
@@ -847,8 +961,8 @@
     <div class="contact-wrap">
       <div class="contact-info">
         <div class="section-label reveal">// 05 — contact</div>
-        <h2 class="reveal">Let's build<br/>something</h2>
-        <p class="reveal">Hiring for a Cloud / DevOps role, or have a project that needs Terraform on AWS? Drop me a message.</p>
+        <h2 class="reveal">Let's talk<br/>contact centers</h2>
+        <p class="reveal">Building on Amazon Connect, adding generative AI to your IVR, or moving off a legacy platform? I'd love to hear about it.</p>
         <div class="contact-links">
           <a class="contact-link reveal" href="mailto:admin@leonardomarqueslima.com">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -857,10 +971,6 @@
           <a class="contact-link reveal" href="https://www.linkedin.com/in/leomarqueslima/" target="_blank" rel="noopener">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.4v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
             LinkedIn
-          </a>
-          <a class="contact-link reveal" href="https://github.com/leomarqueslimait-jpg" target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.96 10.96 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
-            GitHub
           </a>
         </div>
       </div>
@@ -883,7 +993,7 @@
 
 <footer>
   <div class="wrap">
-    <div>built with terraform · deployed on aws · <span>leonardomarqueslima.com</span></div>
+    <div>contact center engineer · built with terraform · deployed on aws · <span>leonardomarqueslima.com</span></div>
     <div style="margin-top:8px;">© <span id="year"></span> Leonardo Marques Lima</div>
   </div>
 </footer>
