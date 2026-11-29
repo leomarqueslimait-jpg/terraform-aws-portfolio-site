@@ -30,3 +30,15 @@ variable "owner" {
   description = "Owner of the project - used in resource tags"
   type        = string
 }
+
+variable "notify_email" {
+  description = "Address that receives an email for every contact form submission"
+  type        = string
+  default     = "leomarqueslima@proton.me"
+}
+
+variable "sender_email_local_part" {
+  description = "Local part of the From address on notification emails (sent from the SES-verified domain)"
+  type        = string
+  default     = "noreply"
+}

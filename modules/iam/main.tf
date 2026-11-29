@@ -16,6 +16,8 @@ data "aws_iam_policy_document" "lambda_assume_role" {
   }
 }
 
+data "aws_caller_identity" "current" {}
+
 data "aws_iam_policy_document" "lambda_permissions" {
   statement {
     actions   = ["dynamodb:PutItem"]
@@ -32,6 +34,13 @@ data "aws_iam_policy_document" "lambda_permissions" {
     ]
 
     resources = ["arn:aws:logs:*:*:*"]
+  }
+
+  # SES - send contact form notification emails
+  statement {
+    effect    = "Allow"
+    actions   = ["ses:SendEmail", "ses:SendRawEmail"]
+    resources = ["arn:aws:ses:${var.aws_region}:${data.aws_caller_identity.current.account_id}:identity/*"]
   }
 
 }

@@ -17,3 +17,13 @@ variable "project_name" {
   description = "Project name - used to name the REST API and stage"
   type        = string
 }
+
+variable "notify_email" {
+  description = "Recipient of contact form notification emails"
+  type        = string
+}
+
+variable "sender_email" {
+  description = "From address for notification emails - must be on an SES-verified domain"
+  type        = string
+}

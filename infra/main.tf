@@ -34,6 +34,7 @@ module "dynamodb" {
 module "iam" {
   source       = "../modules/iam"
   dynamodb_arn = module.dynamodb.table_arn
+  aws_region   = var.aws_region
   project_name = var.project_name
   tags         = local.tags
 }
@@ -42,6 +43,8 @@ module "lambda" {
   source              = "../modules/lambda"
   lambda_role_arn     = module.iam.lambda_role_arn
   dynamodb_table_name = module.dynamodb.table_name
+  notify_email        = var.notify_email
+  sender_email        = "${var.sender_email_local_part}@${var.domain_name}"
   project_name        = var.project_name
   tags                = local.tags
 }

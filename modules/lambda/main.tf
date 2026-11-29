@@ -17,6 +17,8 @@ resource "aws_lambda_function" "contact" {
   environment {
     variables = {
       DYNAMODB_TABLE = var.dynamodb_table_name
+      NOTIFY_EMAIL   = var.notify_email
+      SENDER_EMAIL   = var.sender_email
     }
   }
   tags = merge(var.tags, { Name = "${var.project_name}-contact-function" })

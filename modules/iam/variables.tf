@@ -12,3 +12,8 @@ variable "project_name" {
   description = "Project name - used to name the REST API and stage"
   type        = string
 }
+
+variable "aws_region" {
+  description = "Region where SES sends notification emails"
+  type        = string
+}
